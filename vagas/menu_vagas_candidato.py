@@ -1,39 +1,23 @@
 from vagas.mostrar_vagas import listar_vagas, mostrar_vaga_por_codigo, minhas_vagas
 
-def menu_vagas_candidato():
-    print("""
-    -------------------------
-          MENU VAGAS
-    -------------------------
-    1 - MOSTRAR TODAS AS VAGAS
-    2 - PROCURAR VAGA POR CÓDIGO
-    3 - SE CANDIDATAR A UMA VAGA
-    4 - MINHAS VAGAS
-    5 - VOLTAR PARA O MENU ANTERIOR
-    0 - SAIR
-    -------------------------
-    """)
+from utils.menu_utils import run_menu_loop
+
 
 def opçoes_menu_vagas(id_candidato_logado):
-    while True:
-        menu_vagas_candidato()
-        try:
-            opçao = input("Escolha uma opção: ")
-            if opçao == "0":
-                print("Saindo...")
-                exit()
-            elif opçao == "1": mostrar_vagas()
-            elif opçao == "2": mostrar_vaga()
-            elif opçao == "3":
-                from vagas.cadastrar_vagas import inscriçao_vaga
-                inscriçao_vaga(id_candidato_logado)
-            elif opçao == "4": minhas_vagas(id_candidato_logado)
-            elif opçao == "5": return
-            else: 
-                print("Opção inválida: Digita direito abestado!")
+    options = [
+        ("MOSTRAR TODAS AS VAGAS", lambda: mostrar_vagas()),
+        ("PROCURAR VAGA POR CÓDIGO", lambda: mostrar_vaga()),
+        ("SE CANDIDATAR A UMA VAGA", lambda: __inscrever_vaga(id_candidato_logado)),
+        ("MINHAS VAGAS", lambda: minhas_vagas(id_candidato_logado)),
+    ]
 
-        except ValueError:
-            print("Erro: Digita direito abestado!")
+    run_menu_loop(options, title="MENU VAGAS")
+
+
+def __inscrever_vaga(id_candidato_logado):
+    from vagas.cadastrar_vagas import inscriçao_vaga
+    inscriçao_vaga(id_candidato_logado)
+
 
 def mostrar_vagas():
     vagas = listar_vagas()
@@ -43,6 +27,7 @@ def mostrar_vagas():
 
     for vaga in vagas:
         vaga.mostrar()
+
 
 def mostrar_vaga():
     try:

@@ -1,33 +1,17 @@
 from vagas.cadastrar_vagas import cadastrar_vagas
+from vagas.mostrar_vagas import listar_vagas
 
-def menu_vagas_empresa():
-    print("""
-    -------------------------
-            MENU VAGAS
-    -------------------------
-    1 - CADASTRAR UMA NOVA VAGA
-    2 - MOSTRAR VAGAS CADASTRADAS
-    3 - VOLTAR PARA O MENU ANTERIOR
-    0 - SAIR
-    -------------------------
-    """)
+from utils.menu_utils import run_menu_loop
+
 
 def opçoes_menu_vagas_empresa(id_empresa_logada):
-    while True:
-        menu_vagas_empresa()
-        try:
-            opçao = input("Escolha uma opção: ")
-            if opçao == "0":
-                print("Saindo...")
-                exit()
-            elif opçao == "1": cadastrar_vagas(id_empresa_logada)
-            elif opçao == "2": ...
-            elif opçao == "3": return
-            else: 
-                print("Opção inválida.")
+    options = [
+        ("CADASTRAR UMA NOVA VAGA", lambda: cadastrar_vagas(id_empresa_logada)),
+        ("MOSTRAR VAGAS CADASTRADAS", lambda: mostrar_vagas_cadastradas()),
+    ]
 
-        except ValueError:
-            print("Erro: Digita direito abestado!")
+    run_menu_loop(options, title="MENU VAGAS")
+
 
 def mostrar_vagas_cadastradas():
     vagas = listar_vagas()

@@ -3,33 +3,19 @@ from candidato.menu_candidato import opçoes_menu_candidato
 from empresas.menu_empresa import opçoes_menu_empresa
 from instituiçao_ensino.menu_instituicao import opçoes_menu_instituicao
 
-def menu():
-    print("""
-    -------------------------
-          MENU PRINCIPAL
-    -------------------------
-    1 - ÁREA ADMINISTRADOR.
-    2 - ÁREA DE CANDIDATO.
-    3 - ÁREA EMPRESA.
-    4 - ÁREA INSTITUIÇÃO DE ENSINO.
-    0 - SAIR
-    -------------------------
-    """)
+from utils.menu_utils import run_menu_loop
+
 
 def opçoes_menu():
-    while True:
-        menu()
-        try:
-            opçao = input("Escolha uma opção: ")
-            if opçao == "0":
-                break
-            elif opçao == "1": opçoes_menu_administrador()
-            elif opçao == "2": opçoes_menu_candidato()
-            elif opçao == "3": opçoes_menu_empresa()
-            elif opçao == "4": opçoes_menu_instituicao()
-            else: print("Opção inválida: Digita direito abestado!")
+    options = [
+        ("ÁREA ADMINISTRADOR", opçoes_menu_administrador),
+        ("ÁREA DE CANDIDATO", opçoes_menu_candidato),
+        ("ÁREA EMPRESA", opçoes_menu_empresa),
+        ("ÁREA INSTITUIÇÃO DE ENSINO", opçoes_menu_instituicao),
+    ]
 
-        except ValueError:
-            print("Erro: Digita direito abestado!")
+    run_menu_loop(options, title="MENU PRINCIPAL")
 
-opçoes_menu()
+
+if __name__ == "__main__":
+    opçoes_menu()

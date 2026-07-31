@@ -1,39 +1,23 @@
 from cursos.mostrar_cursos import listar_cursos, mostrar_curso_por_codigo, meus_cursos
 
-def menu_cursos_candidato():
-    print("""
-    -------------------------
-          MENU CURSOS
-    -------------------------
-    1 - MOSTRAR TODOS CURSOS
-    2 - PROCURAR CURSO POR CÓDIGO
-    3 - SE CANDIDATAR A UM CURSO
-    4 - MEUS CURSOS
-    5 - VOLTAR PARA O MENU ANTERIOR 
-    0 - SAIR
-    -------------------------
-    """)
+from utils.menu_utils import run_menu_loop
+
 
 def opçoes_menu_cursos(id_candidato_logado):
-    while True:
-        menu_cursos_candidato()
-        try:
-            opçao = input("Escolha uma opção: ")
-            if opçao == "0":
-                print("Saindo...")
-                exit()
-            elif opçao == "1": mostrar_cursos()
-            elif opçao == "2": mostrar_curso()
-            elif opçao == "3":
-                from cursos.cadastrar_cursos import inscriçao_curso
-                inscriçao_curso(id_candidato_logado)
-            elif opçao == "4": meus_cursos(id_candidato_logado)
-            elif opçao == "5": return
-            else: 
-                print("Opção inválida.")
+    options = [
+        ("MOSTRAR TODOS CURSOS", lambda: mostrar_cursos()),
+        ("PROCURAR CURSO POR CÓDIGO", lambda: mostrar_curso()),
+        ("SE CANDIDATAR A UM CURSO", lambda: __inscrever_curso(id_candidato_logado)),
+        ("MEUS CURSOS", lambda: meus_cursos(id_candidato_logado)),
+    ]
 
-        except ValueError:
-            print("Erro: Digita direito abestado!")
+    run_menu_loop(options, title="MENU CURSOS")
+
+
+def __inscrever_curso(id_candidato_logado):
+    from cursos.cadastrar_cursos import inscriçao_curso
+    inscriçao_curso(id_candidato_logado)
+
 
 def mostrar_cursos():
     cursos = listar_cursos()
@@ -43,6 +27,7 @@ def mostrar_cursos():
 
     for curso in cursos:
         curso.mostrar()
+
 
 def mostrar_curso():
     try:
