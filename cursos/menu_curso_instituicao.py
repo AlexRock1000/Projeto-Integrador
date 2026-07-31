@@ -1,33 +1,17 @@
 from cursos.cadastrar_cursos import cadastrar_curso
+from cursos.mostrar_cursos import listar_cursos
 
-def menu_curso_instituicao():
-    print("""
-    -------------------------
-            MENU CURSOS
-    -------------------------
-    1 - CADASTRAR UM NOVO CURSO
-    2 - MOSTRAR CURSOS CADASTRADOS
-    3 - VOLTAR PARA O MENU ANTERIOR
-    0 - SAIR
-    -------------------------
-    """)
+from utils.menu_utils import run_menu_loop
+
 
 def opçoes_menu_cursos_instituicao(id_instituicao_logada):
-    while True:
-        menu_curso_instituicao()
-        try:
-            opçao = input("Escolha uma opção: ")
-            if opçao == "0":
-                print("Saindo...")
-                exit()
-            elif opçao == "1": cadastrar_curso(id_instituicao_logada)
-            elif opçao == "2": ...
-            elif opçao == "3": return
-            else: 
-                print("Opção inválida.")
+    options = [
+        ("CADASTRAR UM NOVO CURSO", lambda: cadastrar_curso(id_instituicao_logada)),
+        ("MOSTRAR CURSOS CADASTRADOS", lambda: mostrar_cursos_cadastrados()),
+    ]
 
-        except ValueError:
-            print("Erro: Digita direito abestado!")
+    run_menu_loop(options, title="MENU CURSOS")
+
 
 def mostrar_cursos_cadastrados():
     cursos = listar_cursos()

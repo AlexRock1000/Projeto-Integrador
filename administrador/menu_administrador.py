@@ -5,47 +5,23 @@ from candidato.mostrar_candidato import listar_candidatos, mostrar_candidato_por
 from empresas.mostrar_empresa import listar_empresas, mostrar_empresa_por_codigo
 from instituiçao_ensino.mostrar_instituicao import listar_instituicaoEnsino, mostrar_instituicao_por_codigo
 
-def menu_administrador():
-    print("""
-    -------------------------
-          MENU ADMINISTRADOR
-    -------------------------
-    1 - CADASTRAR NOVO ADMINISTRADOR
-    2 - MOSTRAR ADMINISTRADORES
-    3 - PROCURAR ADMINISTRADOR POR CÓDIGO
-    4 - MOSTRAR CANDIDATOS CADASTRADOS
-    5 - PROCURAR CANDIDATO POR CÓDIGO
-    6 - MOSTRAR EMPRESAS
-    7 - PROCURAR EMPRESA POR CÓDIGO
-    8 - MOSTRAR INSTITUIÇÕES DE ENSINO
-    9 - PROCURAR INSTITUIÇÃO DE ENSINO POR CÓDIGO
-    0 - VOLTAR PARA O MENU PRINCIPAL
-    00 - SAIR
-    -------------------------
-    """)
+from utils.menu_utils import run_menu_loop
+
 
 def opçoes_menu_administrador():
-    while True:
-        menu_administrador()
-        try:
-            opçao = input("Escolha uma opção: ")
-            if opçao == "00":
-                print("Saindo...")
-                exit()
-            elif opçao == "1": cadastrar_administrador()
-            elif opçao == "2": mostrar_administradores()
-            elif opçao == "3": mostrar_administrador()
-            elif opçao == "4": mostrar_candidatos()
-            elif opçao == "5": mostrar_candidato()
-            elif opçao == "6": mostrar_empresas()
-            elif opçao == "7": mostrar_empresa()
-            elif opçao == "8": mostrar_instituicoes()
-            elif opçao == "9": mostrar_instituicao()
-            elif opçao == "0": return
-            else: print("Opção inválida.")
+    options = [
+        ("CADASTRAR NOVO ADMINISTRADOR", cadastrar_administrador),
+        ("MOSTRAR ADMINISTRADORES", lambda: mostrar_administradores()),
+        ("PROCURAR ADMINISTRADOR POR CÓDIGO", lambda: mostrar_administrador()),
+        ("MOSTRAR CANDIDATOS CADASTRADOS", lambda: mostrar_candidatos()),
+        ("PROCURAR CANDIDATO POR CÓDIGO", lambda: mostrar_candidato()),
+        ("MOSTRAR EMPRESAS", lambda: mostrar_empresas()),
+        ("PROCURAR EMPRESA POR CÓDIGO", lambda: mostrar_empresa()),
+        ("MOSTRAR INSTITUIÇÕES DE ENSINO", lambda: mostrar_instituicoes()),
+        ("PROCURAR INSTITUIÇÃO DE ENSINO POR CÓDIGO", lambda: mostrar_instituicao()),
+    ]
 
-        except ValueError:
-            print("Erro: Digita direito abestado!")
+    run_menu_loop(options, title="MENU ADMINISTRADOR")
 
 def mostrar_administradores():
     administradores = listar_administradores()
